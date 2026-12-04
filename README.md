@@ -2,24 +2,23 @@
 
 Sistema de auditorías internas de Bunny. 📋
 
-## 🛠️ Tecnologías
+Monorepo con dos proyectos:
 
-| Tecnología | Versión |
-|---|---|
-| ☕ Java | 21 |
-| 🍃 Spring Boot | 4.2.0 |
-| 🐘 PostgreSQL | 17 |
-| 📦 Maven | — |
+| Proyecto | Ruta | Stack |
+|---|---|---|
+| Backend | `backend/` | ☕ Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven |
+| Frontend | `frontend/` | ⚛️ Vite · React · TypeScript · 🎨 Tailwind CSS 4 |
 
-## 📌 Requisitos
+## 🛠️ Requisitos
 
 - JDK 21 ☕
 - Maven 📦
+- Node.js 20+ ⚛️
 - PostgreSQL 17 corriendo en `localhost:5432` 🐘
 
-## ⚙️ Configuración local
+## ⚙️ Configuración del backend
 
-La configuración de base de datos está en `src/main/resources/application-local.properties`
+La configuración de base de datos está en `backend/src/main/resources/application-local.properties`
 (excluido del repositorio por `.gitignore`) 🔒. Crea ese archivo si aún no existe:
 
 ```properties
@@ -28,7 +27,7 @@ spring.datasource.username=postgres
 spring.datasource.password=TU_PASSWORD
 ```
 
-El perfil `local` se activa automáticamente desde `application.properties` ✨
+El perfil `local` se activa automáticamente desde `application.properties`.
 
 Para crear la base de datos si aún no existe: 🗄️
 
@@ -38,23 +37,36 @@ createdb auditorias_internas
 
 ## 🚀 Ejecución
 
+Backend (puerto 8080) — desde `backend/`:
+
 ```bash
+cd backend
 mvn spring-boot:run
 ```
 
-La aplicación corre en `http://localhost:8080` 🌐
+Frontend (puerto 5173) — desde `frontend/`:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ## 🧪 Pruebas
 
 ```bash
-mvn test
+cd backend && mvn test
+cd frontend && npm run build
 ```
 
 ## 📁 Estructura del proyecto
 
 ```
-src/main/java/com/bunny/auditoriasinternas/     💻 Código fuente
-src/main/resources/application.properties        ⚙️ Configuración general (versionada)
-src/main/resources/application-local.properties 🔑 Configuración local (NO versionada)
-src/test/java/...                               ✅ Pruebas
+backend/    💻 API Spring Boot
+  src/main/java/...        Código fuente (paquete base)
+  src/main/resources/      Configuración (application-local.properties NO versionada)
+  src/test/java/...        Pruebas
+frontend/   🌐 Cliente web
+  src/                     Componentes React
+  public/                  Estáticos
 ```
