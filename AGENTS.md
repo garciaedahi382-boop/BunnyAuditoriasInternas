@@ -4,7 +4,7 @@ Guía para agentes de código en este repositorio.
 
 ## Proyecto
 
-🐰 **BunnyAuditoriasInternas** — Sistema de auditorías internas de Bunny.
+**BunnyAuditoriasInternas** — Sistema de auditorías internas de Bunny.
 
 - **Java:** 21
 - **Spring Boot:** 4.2.0
