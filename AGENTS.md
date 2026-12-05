@@ -9,6 +9,10 @@ Guía para agentes de código en este repositorio.
 - `backend/` — API Spring Boot 4.2.0 (Java 21, PostgreSQL 17, Maven)
 - `frontend/` — Cliente web Vite + React + TypeScript + Tailwind CSS 4
 
+### Dependencias del backend
+
+- **Apache POI 5.4.1** (`poi-ooxml`) - Generación/lectura de archivos Excel (.xlsx). Usar siempre el paquete `poi-ooxml` (no solo `poi`) para soportar formato OOXML moderno.
+
 ## Comandos
 
 ### Backend (desde `backend/`)
