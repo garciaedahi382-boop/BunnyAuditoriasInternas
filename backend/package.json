@@ -1,0 +1,15 @@
+{
+  "name": "bunnyauditoriasbackend",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "mvn spring-boot:run",
+    "build": "mvn package -DskipTests",
+    "test": "mvn test"
+  },
+  "turbo": {
+    "build": {
+      "outputs": ["target/*.jar"]
+    }
+  }
+}

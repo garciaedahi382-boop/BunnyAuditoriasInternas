@@ -9,6 +9,11 @@
     "lint": "oxlint",
     "preview": "vite preview"
   },
+  "turbo": {
+    "build": {
+      "outputs": ["dist/**"]
+    }
+  },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
