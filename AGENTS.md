@@ -50,7 +50,6 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 
 - Clases y paquetes del backend en español (nombre de dominio), nombres de clases en PascalCase, métodos/variables en minúsculas.
 - Mantener pruebas al añadir lógica de negocio.
-- Commits con prefijos semánticos: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`.
 - Push a `main` directamente (no hay ramas protegidas ni PRs obligatorios por ahora).
 
 ## Git
