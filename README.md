@@ -6,9 +6,13 @@ Monorepo con dos proyectos, orquestado con **pnpm** (workspaces) y **Turborepo**
 
 | Proyecto | Ruta | Stack |
 |---|---|---|
-| Backend | `backend/` | ☕ Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven |
+| Backend | `backend/` | ☕ Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven · Apache POI 5.4.1 (`poi-ooxml`) |
 | Frontend | `frontend/` | ⚛️ Vite · React · TypeScript · 🎨 Tailwind CSS 4 |
 | Raíz | `package.json`, `turbo.json`, `pnpm-workspace.yaml` | 🚀 Turborepo |
+
+## 📦 Dependencias del backend
+
+- **Apache POI 5.4.1** (`poi-ooxml`) — generación y lectura de archivos Excel (.xlsx). Usar siempre `poi-ooxml` y no solo `poi` para soportar el formato OOXML.
 
 ## 🛠️ Requisitos
 
