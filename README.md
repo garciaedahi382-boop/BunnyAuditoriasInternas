@@ -2,18 +2,20 @@
 
 Sistema de auditorías internas de Bunny. 📋
 
-Monorepo con dos proyectos:
+Monorepo con dos proyectos, orquestado con **pnpm** (workspaces) y **Turborepo** (caché y pipeline de tareas):
 
 | Proyecto | Ruta | Stack |
 |---|---|---|
 | Backend | `backend/` | ☕ Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven |
 | Frontend | `frontend/` | ⚛️ Vite · React · TypeScript · 🎨 Tailwind CSS 4 |
+| Raíz | `package.json`, `turbo.json`, `pnpm-workspace.yaml` | 🚀 Turborepo |
 
 ## 🛠️ Requisitos
 
 - JDK 21 ☕
 - Maven 📦
 - Node.js 20+ ⚛️
+- pnpm 10+ 📦
 - PostgreSQL 17 corriendo en `localhost:5432` 🐘
 
 ## ⚙️ Configuración del backend
@@ -37,6 +39,12 @@ createdb auditorias_internas
 
 ## 🚀 Ejecución
 
+Instalar dependencias (raíz del monorepo): 📦
+
+```bash
+pnpm install
+```
+
 Backend (puerto 8080) — desde `backend/`:
 
 ```bash
@@ -48,15 +56,21 @@ Frontend (puerto 5173) — desde `frontend/`:
 
 ```bash
 cd frontend
-npm install
-npm run dev
+pnpm run dev
 ```
 
-## 🧪 Pruebas
+O ambos a la vez desde la raíz con Turborepo:
 
 ```bash
-cd backend && mvn test
-cd frontend && npm run build
+pnpm run turbo:dev
+```
+
+## 🧪 Pruebas y verificación
+
+```bash
+pnpm run turbo:test    # mvn test en el backend
+pnpm run turbo:build   # compila backend y frontend
+pnpm run turbo:lint    # lint del frontend (oxlint)
 ```
 
 ## 📁 Estructura del proyecto
@@ -69,4 +83,7 @@ backend/    💻 API Spring Boot
 frontend/   🌐 Cliente web
   src/                     Componentes React
   public/                  Estáticos
+package.json           🚀 Scripts raíz (prefijo turbo:)
+turbo.json             ⚡ Tareas y caché de Turborepo
+pnpm-workspace.yaml    📦 Workspaces del monorepo
 ```

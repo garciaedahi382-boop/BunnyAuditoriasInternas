@@ -24,9 +24,20 @@ Guía para agentes de código en este repositorio.
 
 | Acción | Comando |
 |---|---|
-| Desarrollo | `npm run dev` (puerto 5173) |
-| Compilar | `npm run build` |
-| Verificar | `npm run lint` |
+| Desarrollo | `pnpm run dev` (puerto 5173) |
+| Compilar | `pnpm run build` |
+| Verificar | `pnpm run lint` |
+
+### Turborepo (desde la raíz del repositorio)
+
+| Acción | Comando |
+|---|---|
+| Desarrollo (todo) | `pnpm run turbo:dev` |
+| Compilar (todo) | `pnpm run turbo:build` |
+| Lint (todo) | `pnpm run turbo:lint` |
+| Pruebas (todo) | `pnpm run turbo:test` |
+
+El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turborepo para orquestar tareas. Los scripts raíz usan el prefijo `turbo:` porque los nombres planos (`build`, `lint`, …) entrarían en conflicto con las tareas de Turborepo. La caché de Turborepo se guarda en `.turbo/` (ignorada por git). El lockfile `pnpm-lock.yaml` se versiona.
 
 ## Configuración
 
@@ -45,6 +56,6 @@ Guía para agentes de código en este repositorio.
 ## Verificación antes de subir cambios
 
 1. Backend: `mvn test` debe pasar sin errores.
-2. Frontend: `npm run build` debe compilar sin errores.
+2. Frontend: `pnpm run build` debe compilar sin errores.
 3. Revisar `git status`: no debe haber archivos de configuración local ni credenciales staged.
 4. Push solo tras verificar.
