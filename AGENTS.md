@@ -53,6 +53,14 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 - Commits con prefijos semánticos: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`.
 - Push a `main` directamente (no hay ramas protegidas ni PRs obligatorios por ahora).
 
+## Git
+
+- El git usado es el instalado en Windows: `E:\Programas\Git\cmd\git.exe` (en WSL/bash: `/mnt/e/Programas/Git/cmd/git.exe`). La identidad (`user.name`/`user.email`) y las credenciales (GitHub CLI como helper) ya están configuradas en el perfil de Windows; no las modifiques.
+- Un commit = un cambio lógico atómico (no mezclar configuración, código y docs en el mismo commit salvo que pertenezcan al mismo cambio).
+- Mensajes de commit en inglés o español con prefijo semántico (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`), en imperativo y describiendo el qué.
+- Ramas: `main` es la rama estable; `dev` se usa para trabajo en curso. Push solo tras pasar la verificación (sección anterior).
+- No subir `node_modules/`, `target/`, `.turbo/`, `application-local.properties` ni ninguna credencial.
+
 ## Verificación antes de subir cambios
 
 1. Backend: `mvn test` debe pasar sin errores.
