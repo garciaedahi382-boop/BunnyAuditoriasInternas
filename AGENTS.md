@@ -56,6 +56,11 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 - Mantener pruebas al añadir lógica de negocio.
 - Push a `main` directamente (no hay ramas protegidas ni PRs obligatorios por ahora).
 
+## Java / Maven
+
+- El Java (JDK 21) y Maven usados son los instalados en Windows, no los del WSL (que no tienen Java): `java` → `C:\Program Files\Java\jdk-21.0.11\bin\java.exe` (en WSL/bash: `/mnt/c/Program Files/Java/jdk-21.0.11/bin/java.exe`) y `mvn` → `D:\Programas\maven-mvnd-1.0.5-windows-amd64\maven-mvnd-1.0.5-windows-amd64\mvn\bin\mvn.cmd` (en WSL/bash: `/mnt/d/Programas/maven-mvnd-1.0.5-windows-amd64/maven-mvnd-1.0.5-windows-amd64/mvn/bin/mvn.cmd`).
+- Al ejecutarse en WSL, correr los comandos Maven vía `cmd.exe` (`cmd.exe /c "mvn ..."`), no en bash del WSL.
+
 ## Git
 
 - El git usado es el instalado en Windows: `E:\Programas\Git\cmd\git.exe` (en WSL/bash: `/mnt/e/Programas/Git/cmd/git.exe`). La identidad (`user.name`/`user.email`) y las credenciales (GitHub CLI como helper) ya están configuradas en el perfil de Windows; no las modifiques.
