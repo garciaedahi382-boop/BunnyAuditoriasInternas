@@ -57,6 +57,16 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 - Mantener pruebas al añadir lógica de negocio.
 - El trabajo se hace en `dev` y `features`; los cambios solo llegan a `main` (producción) después de pasar todas las verificaciones.
 
+## Índice de código y ADRs (MCP)
+
+El repositorio está indexado con una herramienta MCP de código (proyecto `D-Proyectos-BunnyAuditoriasInternas`) y con memoria de ADRs (`docs/adr/` + almacenamiento MCP).
+
+- **Consultar el índice**: antes de cambios relevantes, usar las herramientas de búsqueda/trazabilidad (`search_graph`, `query_graph`, `trace_path`, `get_architecture`) para entender dependencias, impacto y arquitectura.
+- **Reindexar**: relanzar el indexado completo cuando haya cambios estructurales (nuevos paquetes, módulos) o cuando el index esté desactualizado.
+- **Crear un ADR nuevo**: cuando se tome una decisión de arquitectura no trivial, registrarla en `docs/adr/` (y persistirla en la memoria MCP con `manage_adr`).
+
+Estas acciones (consultar/reindexar el índice, crear ADRs) se hacen **siempre cuando el usuario las pida explícitamente**; no se ejecutan por iniciativa propia.
+
 ## Java / Maven
 
 - El Java (JDK 21) y Maven usados son los instalados en Windows, no los del WSL (que no tienen Java): `java` → `C:\Program Files\Java\jdk-21.0.11\bin\java.exe` (en WSL/bash: `/mnt/c/Program Files/Java/jdk-21.0.11/bin/java.exe`) y `mvn` → `D:\Programas\maven-mvnd-1.0.5-windows-amd64\maven-mvnd-1.0.5-windows-amd64\mvn\bin\mvn.cmd` (en WSL/bash: `/mnt/d/Programas/maven-mvnd-1.0.5-windows-amd64/maven-mvnd-1.0.5-windows-amd64/mvn/bin/mvn.cmd`).
