@@ -1,4 +1,4 @@
-package com.bunny.auditoriasinternas.modelo;
+package com.bunny.auditoriasinternas.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
