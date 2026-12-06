@@ -47,6 +47,7 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 
 - `backend/src/main/resources/application.properties` → configuración general (versionada).
 - `backend/src/main/resources/application-local.properties` → URL/usuario/contraseña de BD (NO versionada, excluida por `.gitignore`).
+- La base de datos ya está configurada y lista: PostgreSQL 17 en `localhost:5432`, BD `auditorias_internas` creada y conectada desde `application-local.properties` (perfil `local`). No hace falta recrearla ni volver a ejecutar `createdb`; solo verifica que PostgreSQL esté corriendo antes de arrancar la app.
 
 **AVISO: Nunca** incluyas credenciales, tokens ni contraseñas en archivos versionados. Si necesitas nuevas variables de entorno, referencialas en `application.properties` con `${NOMBRE_VARIABLE}` y documenta su valor en el README.
 
