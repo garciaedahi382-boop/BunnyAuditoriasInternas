@@ -54,14 +54,18 @@ El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turb
 
 - Clases y paquetes del backend en español (nombre de dominio), nombres de clases en PascalCase, métodos/variables en minúsculas.
 - Mantener pruebas al añadir lógica de negocio.
-- Push a `main` directamente (no hay ramas protegidas ni PRs obligatorios por ahora).
+- El trabajo se hace en `dev` y `features`; los cambios solo llegan a `main` (producción) después de pasar todas las verificaciones.
 
 ## Git
 
 - El git usado es el instalado en Windows: `E:\Programas\Git\cmd\git.exe` (en WSL/bash: `/mnt/e/Programas/Git/cmd/git.exe`). La identidad (`user.name`/`user.email`) y las credenciales (GitHub CLI como helper) ya están configuradas en el perfil de Windows; no las modifiques.
 - Un commit = un cambio lógico atómico (no mezclar configuración, código y docs en el mismo commit salvo que pertenezcan al mismo cambio).
 - Mensajes de commit en inglés o español con prefijo semántico (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`), en imperativo y describiendo el qué.
-- Ramas: `main` es la rama estable; `dev` se usa para trabajo en curso. Push solo tras pasar la verificación (sección anterior).
+- Flujo de ramas:
+  - `dev` → donde se desarrolla cada feature (rama de trabajo diaria; se corta desde ella).
+  - `features` → para features ya probadas y con todas las verificaciones superadas; se crea desde `dev` con `git checkout -b features dev`.
+  - `main` → producción; no se commitea directamente.
+  - Push solo tras pasar la verificación (sección anterior).
 - No subir `node_modules/`, `target/`, `.turbo/`, `application-local.properties` ni ninguna credencial.
 
 ## Verificación antes de subir cambios
