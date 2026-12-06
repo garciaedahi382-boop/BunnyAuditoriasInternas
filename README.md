@@ -103,9 +103,22 @@ flowchart LR
 
 📄 El detalle completo está en [`AGENTS.md`](AGENTS.md).
 
+## 🔍 Índice de código y ADRs (MCP)
+
+El proyecto está indexado con una herramienta MCP de código (proyecto `D-Proyectos-BunnyAuditoriasInternas`) que permite consultar la arquitectura, rastrear llamadas y analizar impacto.
+
+Las decisiones de arquitectura importantes se registran como ADRs en [`docs/adr/`](docs/adr/):
+
+| ADR | Tema |
+|---|---|
+| [ADR-001](docs/adr/001-decisiones-arquitectura-iniciales.md) | Decisiones de arquitectura iniciales (stack, paquetes, DTOs, POI, ramas) |
+
+📄 Las acciones con el índice (consultar, reindexar) y la creación de ADRs se hacen solo cuando el usuario las pida explícitamente. El detalle completo está en [`AGENTS.md`](AGENTS.md).
+
 ## 📁 Estructura del proyecto
 
 ```
+docs/adr/   📋 ADRs de arquitectura (decisiones importantes)
 backend/    💻 API Spring Boot
   src/main/java/...        Código fuente (paquete base)
   src/main/resources/      Configuración (application-local.properties NO versionada)
