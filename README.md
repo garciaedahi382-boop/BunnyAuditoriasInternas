@@ -77,6 +77,32 @@ pnpm run turbo:build   # compila backend y frontend
 pnpm run turbo:lint    # lint del frontend (oxlint)
 ```
 
+## 🌳 Flujo de trabajo (Git/GitHub)
+
+El proyecto usa tres ramas con roles distintos:
+
+| Rama | Rol |
+|---|---|
+| `dev` | 🛠️ Desarrollo diario. Donde se trabaja cada feature; se corta desde ella. |
+| `features` | ✅ Features ya probadas y con todas las verificaciones superadas. Se crea desde `dev`. |
+| `main` | 🚀 Producción. No se commitea directamente. |
+
+```mermaid
+flowchart LR
+    dev["🛠️ dev<br/>Desarrollo diario<br/>(rama de trabajo)"] -->|feature probada<br/>y con verificaciones OK| features["✅ features<br/>Feature verificada<br/>lista para producción"]
+    features -->|todas las verificaciones<br/>superadas| main["🚀 main<br/>Producción"]
+```
+
+### Cómo contribuir
+
+1. Trabaja en `dev` (o corta tu propia rama desde `dev`: `git checkout -b mi-feature dev`).
+2. Antes de subir cambios, verifica: `mvn test` (backend), `pnpm run turbo:build` (compilación) y `pnpm run turbo:lint` (frontend).
+3. Un commit = un cambio lógico atómico, con prefijo semántico (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`) y mensaje en imperativo.
+4. Cuando la feature esté probada y todas las verificaciones pasen, se refleja en `features` (creada desde `dev` con `git checkout -b features dev`).
+5. Los cambios solo llegan a `main` (producción) tras pasar todas las verificaciones.
+
+📄 El detalle completo está en [`AGENTS.md`](AGENTS.md).
+
 ## 📁 Estructura del proyecto
 
 ```
