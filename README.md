@@ -105,7 +105,7 @@ flowchart LR
 
 ## 🔍 Índice de código y ADRs (MCP)
 
-El proyecto está indexado con una herramienta MCP de código (proyecto `D-Proyectos-BunnyAuditoriasInternas`) que permite consultar la arquitectura, rastrear llamadas y analizar impacto.
+El proyecto cuenta con un índice de código MCP y memoria de ADRs, usados como parte de la forma de contribuir: permiten consultar la arquitectura, rastrear llamadas y analizar impacto.
 
 Las decisiones de arquitectura importantes se registran como ADRs en [`docs/adr/`](docs/adr/):
 
