@@ -1,82 +1,50 @@
 # AGENTS.md
 
-Guía para agentes de código en este repositorio.
+Guía para agentes de código en **BunnyAuditoriasInternas** — monorepo pnpm + Turborepo.
 
-## Proyecto
+## Proyectos
 
-**BunnyAuditoriasInternas** — Sistema de auditorías internas de Bunny. Monorepo con dos proyectos:
+| Ruta | Stack |
+|---|---|
+| `backend/` | Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven · Apache POI `poi-ooxml` 5.4.1 (siempre `poi-ooxml`, nunca solo `poi`) |
+| `frontend/` | Vite · React · TypeScript · Tailwind CSS 4 |
 
-- `backend/` — API Spring Boot 4.2.0 (Java 21, PostgreSQL 17, Maven)
-- `frontend/` — Cliente web Vite + React + TypeScript + Tailwind CSS 4
-
-### Dependencias del backend
-
-- **Apache POI 5.4.1** (`poi-ooxml`) - Generación/lectura de archivos Excel (.xlsx). Usar siempre el paquete `poi-ooxml` (no solo `poi`) para soportar formato OOXML moderno.
+Scripts raíz con prefijo `turbo:` (evitan colisión con tareas). Caché Turborepo en `.turbo/` (ignorada); lockfile `pnpm-lock.yaml` versionado.
 
 ## Comandos
 
-### Backend (desde `backend/`)
-
 | Acción | Comando |
 |---|---|
-| Compilar y probar | `mvn test` |
-| Compilar sin pruebas | `mvn package -DskipTests` |
-| Ejecutar la app | `mvn spring-boot:run` (puerto 8080) |
-| Empaquetar JAR | `mvn package` |
+| Backend | `mvn test` · `mvn package -DskipTests` · `mvn spring-boot:run` (puerto 8080) · `mvn package` (JAR) |
+| Frontend | `pnpm run dev` (puerto 5173) · `pnpm run build` · `pnpm run lint` |
+| Todo (raíz) | `pnpm run turbo:dev` · `turbo:build` · `turbo:lint` · `turbo:test` |
 
-### Frontend (desde `frontend/`)
+## Configuración y secretos
 
-| Acción | Comando |
-|---|---|
-| Desarrollo | `pnpm run dev` (puerto 5173) |
-| Compilar | `pnpm run build` |
-| Verificar | `pnpm run lint` |
-
-### Turborepo (desde la raíz del repositorio)
-
-| Acción | Comando |
-|---|---|
-| Desarrollo (todo) | `pnpm run turbo:dev` |
-| Compilar (todo) | `pnpm run turbo:build` |
-| Lint (todo) | `pnpm run turbo:lint` |
-| Pruebas (todo) | `pnpm run turbo:test` |
-
-El monorepo usa **pnpm** (workspaces declaradas en `pnpm-workspace.yaml`) y Turborepo para orquestar tareas. Los scripts raíz usan el prefijo `turbo:` porque los nombres planos (`build`, `lint`, …) entrarían en conflicto con las tareas de Turborepo. La caché de Turborepo se guarda en `.turbo/` (ignorada por git). El lockfile `pnpm-lock.yaml` se versiona.
-
-## Configuración
-
-- `backend/src/main/resources/application.properties` → configuración general (versionada).
-- `backend/src/main/resources/application-local.properties` → URL/usuario/contraseña de BD (NO versionada, excluida por `.gitignore`).
-- La base de datos ya está configurada y lista: PostgreSQL 17 en `localhost:5432`, BD `auditorias_internas` creada y conectada desde `application-local.properties` (perfil `local`). No hace falta recrearla ni volver a ejecutar `createdb`; solo verifica que PostgreSQL esté corriendo antes de arrancar la app.
-
-**AVISO: Nunca** incluyas credenciales, tokens ni contraseñas en archivos versionados. Si necesitas nuevas variables de entorno, referencialas en `application.properties` con `${NOMBRE_VARIABLE}` y documenta su valor en el README.
+- `application.properties` (versionada) → configuración general. Nuevas env vars como `${NOMBRE_VARIABLE}` y documentar en README.
+- `application-local.properties` (NO versionada) → credenciales de BD. **Nunca** versionar credenciales, tokens ni contraseñas.
+- BD ya configurada: PostgreSQL 17 en `localhost:5432`, DB `auditorias_internas`, conectada por perfil `local`. Solo verificar que PostgreSQL corre antes de arrancar la app.
 
 ## Convenciones
 
-- Clases y paquetes del backend en español (nombre de dominio), nombres de clases en PascalCase, métodos/variables en minúsculas.
+- Backend: paquetes por responsabilidad, en plural y español (`models/`, `dtos/`, `controllers/`, `repositories/`); clases PascalCase, métodos/variables minúsculas.
+- DTOs: `record` + Jakarta Validation; entidad→DTO con fábrica estática `desdeEntity`.
 - Mantener pruebas al añadir lógica de negocio.
-- El trabajo se hace en `dev` y `features`; los cambios solo llegan a `main` (producción) después de pasar todas las verificaciones.
+- Un commit = un cambio lógico atómico; prefijo semántico (`feat:`/`fix:`/`docs:`/`refactor:`/`test:`), imperativo.
+- No subir `node_modules/`, `target/`, `.turbo/`, `application-local.properties` ni credenciales.
 
-## Java / Maven
+## Ramas y verificación
 
-- El Java (JDK 21) y Maven usados son los instalados en Windows, no los del WSL (que no tienen Java): `java` → `C:\Program Files\Java\jdk-21.0.11\bin\java.exe` (en WSL/bash: `/mnt/c/Program Files/Java/jdk-21.0.11/bin/java.exe`) y `mvn` → `D:\Programas\maven-mvnd-1.0.5-windows-amd64\maven-mvnd-1.0.5-windows-amd64\mvn\bin\mvn.cmd` (en WSL/bash: `/mnt/d/Programas/maven-mvnd-1.0.5-windows-amd64/maven-mvnd-1.0.5-windows-amd64/mvn/bin/mvn.cmd`).
-- Al ejecutarse en WSL, correr los comandos Maven vía `cmd.exe` (`cmd.exe /c "mvn ..."`), no en bash del WSL.
+- `dev` → desarrollo diario (se corta desde ella). `features` → features probadas y con verificaciones superadas; se crea con `git checkout -b features dev`. `main` → producción; no commitear directamente.
+- Antes de subir: 1) `mvn test` sin errores; 2) `pnpm run build` sin errores; 3) `git status` sin config local ni credenciales staged; 4) push solo tras verificar.
 
-## Git
+## Herramientas (Windows, no WSL)
 
-- El git usado es el instalado en Windows: `E:\Programas\Git\cmd\git.exe` (en WSL/bash: `/mnt/e/Programas/Git/cmd/git.exe`). La identidad (`user.name`/`user.email`) y las credenciales (GitHub CLI como helper) ya están configuradas en el perfil de Windows; no las modifiques.
-- Un commit = un cambio lógico atómico (no mezclar configuración, código y docs en el mismo commit salvo que pertenezcan al mismo cambio).
-- Mensajes de commit en inglés o español con prefijo semántico (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`), en imperativo y describiendo el qué.
-- Flujo de ramas:
-  - `dev` → donde se desarrolla cada feature (rama de trabajo diaria; se corta desde ella).
-  - `features` → para features ya probadas y con todas las verificaciones superadas; se crea desde `dev` con `git checkout -b features dev`.
-  - `main` → producción; no se commitea directamente.
-  - Push solo tras pasar la verificación (sección anterior).
-- No subir `node_modules/`, `target/`, `.turbo/`, `application-local.properties` ni ninguna credencial.
+- Java: `C:\Program Files\Java\jdk-21.0.11\bin\java.exe` · Maven: `D:\Programas\maven-mvnd-1.0.5-windows-amd64\maven-mvnd-1.0.5-windows-amd64\mvn\bin\mvn.cmd`. En WSL: mismo prefijo `/mnt/c`, `/mnt/d`; Maven vía `cmd.exe /c "mvn ..."`.
+- Git: `E:\Programas\Git\cmd\git.exe` (en WSL: `/mnt/e/Programas/Git/cmd/git.exe`). Identidad y credenciales ya configuradas; no modificar.
 
-## Verificación antes de subir cambios
+## Índice MCP y ADRs
 
-1. Backend: `mvn test` debe pasar sin errores.
-2. Frontend: `pnpm run build` debe compilar sin errores.
-3. Revisar `git status`: no debe haber archivos de configuración local ni credenciales staged.
-4. Push solo tras verificar.
+- Proyecto MCP: `D-Proyectos-BunnyAuditoriasInternas`. Consultar el índice (`search_graph`, `query_graph`, `trace_path`, `get_architecture`) antes de cambios relevantes; reindexar (`index_repository` full) ante cambios estructurales o índice desactualizado.
+- ADRs: `docs/adr/` + memoria MCP (`manage_adr`). ADR nuevo solo por decisiones de arquitectura no triviales.
+- Estas acciones solo cuando el usuario las pida explícitamente; nunca por iniciativa propia.
