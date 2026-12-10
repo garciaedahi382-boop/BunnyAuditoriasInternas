@@ -7,7 +7,7 @@ Guía para agentes de código en **BunnyAuditoriasInternas** — monorepo pnpm +
 | Ruta | Stack |
 |---|---|
 | `backend/` | Spring Boot 4.2.0 · Java 21 · PostgreSQL 17 · Maven · Apache POI `poi-ooxml` 5.4.1 (siempre `poi-ooxml`, nunca solo `poi`) |
-| `frontend/` | Vite · React · TypeScript · Tailwind CSS 4 |
+| `frontend/` | Vite · React · TypeScript · Tailwind CSS 4 · Lucide React (iconos) |
 
 Scripts raíz con prefijo `turbo:` (evitan colisión con tareas). Caché Turborepo en `.turbo/` (ignorada); lockfile `pnpm-lock.yaml` versionado.
 
@@ -29,6 +29,7 @@ Scripts raíz con prefijo `turbo:` (evitan colisión con tareas). Caché Turbore
 
 - Backend: paquetes por responsabilidad, en plural y español (`models/`, `dtos/`, `controllers/`, `repositories/`); clases PascalCase, métodos/variables minúsculas.
 - DTOs: `record` + Jakarta Validation; entidad→DTO con fábrica estática `desdeEntity`.
+- Iconos: `lucide-react`; importación directa del icono (`import { Search } from "lucide-react"`) para tree-shaking.
 - Mantener pruebas al añadir lógica de negocio.
 - Un commit = un cambio lógico atómico; prefijo semántico (`feat:`/`fix:`/`docs:`/`refactor:`/`test:`), imperativo.
 - No subir `node_modules/`, `target/`, `.turbo/`, `application-local.properties` ni credenciales.
