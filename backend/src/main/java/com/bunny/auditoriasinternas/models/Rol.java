@@ -20,7 +20,7 @@ public class Rol {
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
-    @Column(name = "tipo_permiso", nullable = false, length = 100)
+    @Column(name = "tipo_permiso", nullable = false, length = 1000)
     private String tipoPermiso;
 
     public Long getId() {
