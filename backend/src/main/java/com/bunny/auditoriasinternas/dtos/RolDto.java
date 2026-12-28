@@ -12,7 +12,7 @@ public record RolDto(
         String nombre,
 
         @NotBlank(message = "El tipo de permiso es obligatorio")
-        @Size(max = 100, message = "El tipo de permiso debe tener como máximo 100 caracteres")
+        @Size(max = 1000, message = "El tipo de permiso debe tener como máximo 1000 caracteres")
         String tipoPermiso) {
 
     public static RolDto desdeEntity(Rol rol) {

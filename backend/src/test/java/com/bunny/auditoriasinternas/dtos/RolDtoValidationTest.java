@@ -56,4 +56,20 @@ class RolDtoValidationTest {
 
         assertEquals(1, violaciones.size());
     }
+
+    @Test
+    void deberiaAceptarTipoDePermisoDeHasta1000Caracteres() {
+        RolDto rol = new RolDto(1L, "Auditor", "a".repeat(1000));
+
+        assertTrue(validator.validate(rol).isEmpty());
+    }
+
+    @Test
+    void deberiaRechazarTipoDePermisoDeMasDe1000Caracteres() {
+        RolDto rol = new RolDto(1L, "Auditor", "a".repeat(1001));
+
+        Set<ConstraintViolation<RolDto>> violaciones = validator.validate(rol);
+
+        assertEquals(1, violaciones.size());
+    }
 }
